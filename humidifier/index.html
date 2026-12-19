@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>가습기 전기요금 계산기 – 가열식과 초음파식 한 달 전기세 얼마?</title>
-<meta name="description" content="가습기 소비전력과 하루 사용 시간을 넣으면 누진제를 반영한 한 달 전기요금을 계산합니다. 초음파식·기화식·복합식·가열식 소비전력 범위와 사용 시간별 요금표 포함.">
+<meta name="description" content="가습기 소비전력과 하루 사용 시간을 넣으면 누진제를 반영한 한 달 전기요금을 계산합니다. 초음파식·기화식·복합식·가열식 소비전력 범위와 400W·500W 가열식 가습기의 시간별 요금표 포함.">
 <meta property="og:title" content="가습기 전기요금 계산기 – 가열식과 초음파식 한 달 전기세 얼마?">
-<meta property="og:description" content="가습기 소비전력과 하루 사용 시간을 넣으면 누진제를 반영한 한 달 전기요금을 계산합니다. 초음파식·기화식·복합식·가열식 소비전력 범위와 사용 시간별 요금표 포함.">
+<meta property="og:description" content="가습기 소비전력과 하루 사용 시간을 넣으면 누진제를 반영한 한 달 전기요금을 계산합니다. 초음파식·기화식·복합식·가열식 소비전력 범위와 400W·500W 가열식 가습기의 시간별 요금표 포함.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#f3ecdf">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -53,7 +53,7 @@
 <div class="full">
   <label for="watt">소비전력</label>
   <span class="unit"><input id="watt" type="number" inputmode="numeric" min="0" step="10" value="30"><em>W</em></span>
-  <div class="chips"><button type="button" data-watt="30">30W</button><button type="button" data-watt="100">100W</button><button type="button" data-watt="250">250W</button><button type="button" data-watt="400">400W</button></div>
+  <div class="chips"><button type="button" data-watt="30">30W</button><button type="button" data-watt="100">100W</button><button type="button" data-watt="250">250W</button><button type="button" data-watt="400">400W</button><button type="button" data-watt="500">500W</button></div>
 </div>
 <div>
   <label for="hours">하루 사용 시간</label>
@@ -110,8 +110,9 @@
 <tbody>
 <tr><th scope="row">30W</th><td data-l="0">1,850원</td><td data-l="0">2,780원</td><td data-l="0">5,560원</td></tr>
 <tr><th scope="row">100W</th><td data-l="0">6,180원</td><td data-l="0">9,270원</td><td data-l="0">18,540원</td></tr>
-<tr><th scope="row">250W</th><td data-l="0">15,460원</td><td data-l="1">23,190원</td><td data-l="2">55,930원</td></tr>
-<tr><th scope="row">400W</th><td data-l="1">24,730원</td><td data-l="1">37,100원</td><td data-l="4">95,040원</td></tr>
+<tr><th scope="row">250W</th><td data-l="0">15,460원</td><td data-l="0">23,190원</td><td data-l="2">55,930원</td></tr>
+<tr><th scope="row">400W</th><td data-l="1">24,730원</td><td data-l="1">37,100원</td><td data-l="3">95,040원</td></tr>
+<tr><th scope="row">500W</th><td data-l="1">30,910원</td><td data-l="2">55,930원</td><td data-l="4">121,110원</td></tr>
 </tbody>
 </table></div>
 <p class="note">평소 월 250kWh 쓰는 집에서 30일 동안 썼을 때 늘어나는 금액입니다. 평소 사용량이 많은 집은 누진 단가가 높아 이보다 더 나옵니다.</p>
@@ -146,7 +147,9 @@
 <div><h3>평소 전기를 얼마나 쓰느냐에 따라 가습기 요금이 달라지나요?</h3>
 <p>네, 누진제 때문에 같은 가습기도 평소 사용량이 많은 집일수록 더 나옵니다. 겨울(12~2월) 기준으로 30W를 하루 10시간 쓸 때, 평소 월 150kWh인 집은 약 1,350원, 평소 월 250kWh인 집은 약 2,320원, 평소 월 400kWh인 집은 약 9,680원이 늘어납니다.</p></div>
 <div><h3>가열식 가습기는 전기요금이 얼마나 나오나요?</h3>
-<p>가열식은 물을 끓이는 방식이라 소비전력이 200~500W로 큽니다. 위 소비전력별 요금표에서 400W 줄을 보면 하루 시간별 한 달 요금을 알 수 있습니다. 초음파식(20~45W)과는 요금 차이가 큽니다.</p></div>
+<p>가열식은 물을 끓이는 방식이라 소비전력이 200~500W로 큽니다. 위 소비전력별 요금표에서 400W·500W 줄을 보면 하루 시간별 한 달 요금을 알 수 있습니다. 초음파식(20~45W)과는 요금 차이가 큽니다.</p></div>
+<div><h3>500W 가열식 가습기를 밤새 켜면 전기세가 얼마인가요?</h3>
+<p>하루 8시간이면 4kWh, 30일이면 120kWh입니다. 평소 월 250kWh 쓰는 집은 겨울에 한 달 약 30,910원 늘어납니다. 물이 끓은 뒤 출력을 낮추는 제품은 이보다 적게 나옵니다.</p></div>
 <div><h3>가습기 종류별로 소비전력이 얼마나 다른가요?</h3>
 <p>기화식과 초음파식은 몇 W에서 수십 W, 복합식은 100~250W, 가열식은 200~500W 정도입니다. 정확한 값은 제품 라벨의 정격 소비전력을 확인하세요.</p></div>
 </div>
@@ -165,7 +168,7 @@
 <footer class="site">
 <div class="wrap">
 <p>한국전력 주택용 전력(저압) 요금표, 2026년 4분기 기준으로 계산합니다. 기본요금·전력량요금·기후환경요금·연료비조정요금·부가가치세·전력산업기반기금을 더한 예상액이라 실제 고지 금액과 다를 수 있습니다. 아파트 고압 요금, 복지 할인, TV 수신료는 넣지 않았습니다.</p>
-
+<p class="updated">이 쪽은 2026년 12월 19일에 마지막으로 고쳤습니다. <a href="/updates/">업데이트 기록</a></p>
 <p class="more"><a href="/">가전 전기요금</a> · <a href="/gas/">도시가스 요금</a> · <a href="/filter/">필터 찾기</a> · <a href="/size/">가전 용량</a> · <a href="/tv/">TV 시청 거리</a> · <a href="/pet/">사료량</a> · <a href="/baby/">육아</a> · <a href="/snack/">간식</a> · <a href="/invest/">공모주·배당</a> · <a href="/housing/">청약 가점</a></p>
 <p class="info"><a href="/guide/">읽을거리</a> · <a href="/faq/">자주 묻는 질문</a> · <a href="/about/">사이트 소개</a> · <a href="/updates/">업데이트 기록</a> · <a href="/privacy/">개인정보처리방침</a></p>
 </div>
