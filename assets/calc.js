@@ -1,4 +1,4 @@
-import { TARIFF, addedCost, applianceKwh, seasonOfMonth, tierOf } from './tariff.js?v=261836e3';
+import { TARIFF, addedCost, applianceKwh, seasonOfMonth, tierOf } from './tariff.js?v=67952a1f';
 
 const data = JSON.parse(document.getElementById('calc-data').textContent);
 const $ = (id) => document.getElementById(id);

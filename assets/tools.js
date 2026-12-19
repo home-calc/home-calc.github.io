@@ -1,10 +1,11 @@
-// 평수별 가전 용량, TV 시청 거리, 사료 급여량, 공모주·배당, 청약 가점, 도시가스 요금, 육아 계산기의 브라우저 동작.
+// 평수별 가전 용량, TV 시청 거리, 사료 급여량, 공모주·배당, 청약 가점, 도시가스 요금, 육아, 자동차세 계산기의 브라우저 동작.
 // 입력은 [data-in="이름"], 결과는 [data-out="이름"] 으로 찾는다.
-import { PYEONG_M2, PET, TV_ANGLES, airconPyeong, dehumidifierLiters, feedGrams, purifierPyeong, rer, tvDistanceCm, tvInch } from './rules.js?v=261836e3';
-import { accountScore, dayLabel, dependentScore, dividendAfterTax, dividendDates, homelessScore, ipoEqual, ipoProportional, ipoShares, LISTING_RANGE } from './money-rules.js?v=261836e3';
-import { gasBill } from './gas-rules.js?v=261836e3';
-import { MILESTONES, ageMonths, dayCount, formula, weaningStage } from './baby-rules.js?v=261836e3';
-import { ACTIVITY, DIET_CUT, FOODS, SNACK_WHO, husband, maleEer, snackBudget } from './snack-rules.js?v=261836e3';
+import { PYEONG_M2, PET, TV_ANGLES, airconPyeong, dehumidifierLiters, feedGrams, purifierPyeong, rer, tvDistanceCm, tvInch } from './rules.js?v=67952a1f';
+import { accountScore, dayLabel, dependentScore, dividendAfterTax, dividendDates, homelessScore, ipoEqual, ipoProportional, ipoShares, LISTING_RANGE } from './money-rules.js?v=67952a1f';
+import { gasBill } from './gas-rules.js?v=67952a1f';
+import { MILESTONES, ageMonths, dayCount, formula, weaningStage } from './baby-rules.js?v=67952a1f';
+import { ACTIVITY, DIET_CUT, FOODS, SNACK_WHO, husband, maleEer, snackBudget } from './snack-rules.js?v=67952a1f';
+import { EV_TAX, carTax, prepay } from './car-rules.js?v=67952a1f';
 
 const root = document.querySelector('[data-tool]');
 const val = (name) => {
@@ -169,6 +170,20 @@ Object.assign(tools, {
     show('per', range(lo / times, hi / times));
     show('sugar', `${fix(sugar)}g 미만 (각설탕 약 ${fix(sugar / 3)}개)`);
     for (const k of SNACK_WHO[who].foods) show(k, range(lo / FOODS[k][1], hi / FOODS[k][1], FOODS[k][2]));
+  },
+  car() {
+    const ev = val('ev') === 1;
+    const t = carTax({ cc: val('cc'), ev, reg: val('reg'), secondHalf: val('half') === 1 });
+    const p = prepay(t);
+    root.querySelector('[data-in="cc"]').disabled = ev;
+    show('main', won(t.total - p.jan));
+    show('sub', `한꺼번에 내고 ${won(p.jan)} 할인`);
+    show('total', won(t.total));
+    const [a, b] = t.cuts.map((c) => fix(c * 100));
+    show('cut', ev ? '없음 (전기차)' : a === b ? `${a}%` : `상반기 ${a}% · 하반기 ${b}%`);
+    show('halves', t.tax <= EV_TAX ? `6월에 한꺼번에 ${won(t.total)}` : t.halves.map(won).join(' + '));
+    for (const k of ['jan', 'mar', 'jun']) show(k, won(p[k]));
+    show('sep', t.tax <= EV_TAX ? '해당 없음' : won(p.sep));
   },
   score() {
     const h = homelessScore(val('homeless'), val('owner'));
